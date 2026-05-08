@@ -1,0 +1,571 @@
+# GM Mashinalari haqida AI loyiha (1 ta fayl)
+
+```html
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GM Auto AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+header{
+    width:100%;
+    min-height:100vh;
+    background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.8)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+}
+.hero h1{
+    font-size:70px;
+    margin-bottom:20px;
+    background:linear-gradient(90deg,#00d2ff,#3a7bd5);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.hero p{
+    max-width:800px;
+    margin:auto;
+    font-size:20px;
+    line-height:1.8;
+    color:#ddd;
+}
+.hero button{
+    margin-top:30px;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(90deg,#00d2ff,#3a7bd5);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.4s;
+}
+.hero button:hover{
+    transform:scale(1.05);
+}
+.container{
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+    padding:80px 0;
+}
+.title{
+    text-align:center;
+    margin-bottom:60px;
+}
+.title h2{
+    font-size:45px;
+}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+.card{
+    background:#1e293b;
+    border-radius:25px;
+    overflow:hidden;
+    transition:.5s;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+.card:hover{
+    transform:translateY(-10px);
+}
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+.card-content{
+    padding:25px;
+}
+.card-content h3{
+    margin-bottom:10px;
+    font-size:28px;
+}
+.card-content p{
+    color:#cbd5e1;
+    line-height:1.7;
+}
+.info{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    color:#38bdf8;
+}
+.ai-box{
+    background:#111827;
+    padding:50px;
+    border-radius:30px;
+    margin-top:80px;
+}
+.ai-box h2{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:40px;
+}
+.inputs{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.inputs select,.inputs button{
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    font-size:16px;
+}
+.inputs select{
+    background:#1e293b;
+    color:white;
+}
+.inputs button{
+    background:linear-gradient(90deg,#00d2ff,#3a7bd5);
+    color:white;
+    cursor:pointer;
+    transition:.4s;
+}
+.inputs button:hover{
+    transform:scale(1.03);
+}
+.result{
+    margin-top:40px;
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    display:none;
+    animation:fade .5s ease;
+}
+@keyframes fade{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+.result img{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+.result h3{
+    font-size:35px;
+    margin-bottom:15px;
+}
+.result p{
+    line-height:1.9;
+    color:#ddd;
+}
+footer{
+    padding:40px;
+    text-align:center;
+    background:#020617;
+    color:#94a3b8;
+    margin-top:80px;
+}
+@media(max-width:700px){
+.hero h1{
+    font-size:45px;
+}
+.hero p{
+    font-size:16px;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="hero">
+        <h1>GM AUTO AI</h1>
+        <p>
+            GM mashinalari haqida professional ma'lumot beruvchi zamonaviy AI loyiha.
+            Foydalanuvchi qiziqishiga qarab eng mos Chevrolet, Malibu, Cobalt, Tracker, Tahoe va boshqa GM avtomobillarini tavsiya qiladi.
+        </p>
+        <button onclick="document.querySelector('.container').scrollIntoView({behavior:'smooth'})">
+            Loyihani Ko'rish
+        </button>
+    </div>
+</header>
+
+<section class="container">
+
+<div class="title">
+    <h2>Mashhur GM Mashinalari</h2>
+</div>
+
+<div class="cards">
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop">
+    <div class="card-content">
+        <h3>Chevrolet Malibu</h3>
+        <p>
+            Malibu — biznes klassdagi qulay sedan. Yumshoq yurishi, zamonaviy salon va tejamkor motori bilan mashhur.
+        </p>
+        <div class="info">
+            <span>Motor: 2.0 Turbo</span>
+            <span>AI Reyting: 9.3</span>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=1200&auto=format&fit=crop">
+    <div class="card-content">
+        <h3>Chevrolet Cobalt</h3>
+        <p>
+            Cobalt — O'zbekistonda eng ommabop GM avtomobillaridan biri. Arzon servis va kam yoqilg'i sarfi bilan ajralib turadi.
+        </p>
+        <div class="info">
+            <span>Motor: 1.5</span>
+            <span>AI Reyting: 9.1</span>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=1200&auto=format&fit=crop">
+    <div class="card-content">
+        <h3>Chevrolet Tracker</h3>
+        <p>
+            Tracker — oilaviy crossover. Katta salon, xavfsizlik va zamonaviy dizaynni birlashtiradi.
+        </p>
+        <div class="info">
+            <span>Motor: 1.2 Turbo</span>
+            <span>AI Reyting: 9.5</span>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&w=1200&auto=format&fit=crop">
+    <div class="card-content">
+        <h3>Chevrolet Tahoe</h3>
+        <p>
+            Tahoe — premium SUV. Kuchli motor, katta hajm va hashamatli salon bilan premium segmentda mashhur.
+        </p>
+        <div class="info">
+            <span>Motor: 5.3 V8</span>
+            <span>AI Reyting: 9.8</span>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<div class="ai-box">
+    <h2>AI Mashina Tavsiya Tizimi</h2>
+
+    <div class="inputs">
+
+        <select id="budget">
+            <option value="">Budjetni tanlang</option>
+            <option value="low">Arzon</option>
+            <option value="medium">O'rta</option>
+            <option value="high">Premium</option>
+        </select>
+
+        <select id="type">
+            <option value="">Mashina turini tanlang</option>
+            <option value="economy">Tejamkor</option>
+            <option value="family">Oilaviy</option>
+            <option value="sport">Tezkor</option>
+            <option value="luxury">Hashamatli</option>
+        </select>
+
+        <button onclick="recommendCar()">AI Tavsiya Ber</button>
+
+    </div>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+</section>
+
+<footer>
+    <h3>GM AUTO AI PROJECT</h3>
+    <p>2026 | Zamonaviy HTML CSS JavaScript loyiha</p>
+</footer>
+
+<script>
+function recommendCar(){
+
+    const budget=document.getElementById('budget').value;
+    const type=document.getElementById('type').value;
+    const result=document.getElementById('result');
+
+    let car={};
+
+    if(budget==='low' && type==='economy'){
+        car={
+            name:'Chevrolet Cobalt',
+            img:'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=1200&auto=format&fit=crop',
+            text:'AI tavsiyasi bo\'yicha siz uchun eng yaxshi variant Chevrolet Cobalt. Bu mashina arzon servis, kam benzin sarfi va mustahkamligi bilan juda mashhur. Kundalik foydalanish uchun ideal.'
+        }
+    }
+
+    else if(budget==='medium' && type==='family'){
+        car={
+            name:'Chevrolet Tracker',
+            img:'https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=1200&auto=format&fit=crop',
+            text:'AI sizga Chevrolet Tracker tavsiya qiladi. Katta salon, oilaviy qulaylik, xavfsizlik va zamonaviy multimedia tizimi bilan juda yaxshi tanlov.'
+        }
+    }
+
+    else if(budget==='high' && type==='luxury'){
+        car={
+            name:'Chevrolet Tahoe',
+            img:'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&w=1200&auto=format&fit=crop',
+            text:'Siz premium segmentni tanladingiz. Chevrolet Tahoe kuchli V8 motor, hashamatli salon va zamonaviy texnologiyalari bilan premium SUV hisoblanadi.'
+        }
+    }
+
+    else if(type==='sport'){
+        car={
+            name:'Chevrolet Camaro',
+            img:'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1200&auto=format&fit=crop',
+            text:'Tezlik va sport uslubini yoqtirsangiz Chevrolet Camaro siz uchun. Kuchli motor, agressiv dizayn va sport xarakteri bilan mashhur.'
+        }
+    }
+
+    else{
+        car={
+            name:'Chevrolet Malibu',
+            img:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop',
+            text:'Universal variant sifatida AI sizga Chevrolet Malibu tavsiya qiladi. Komfort, dizayn va qulaylik jihatidan juda yaxshi sedan.'
+        }
+    }
+
+    result.style.display='block';
+
+    result.innerHTML=`
+        <img src="${car.img}">
+        <h3>${car.name}</h3>
+        <p>${car.text}</p>
+    `;
+}
+
+const models = [
+'Chevrolet Cobalt',
+'Chevrolet Malibu',
+'Chevrolet Tracker',
+'Chevrolet Tahoe',
+'Chevrolet Equinox',
+'Chevrolet Traverse',
+'Chevrolet Camaro',
+'Chevrolet Spark',
+'Chevrolet Onix',
+'Chevrolet Captiva',
+'Chevrolet Nexia',
+'Chevrolet Damas',
+'Chevrolet Orlando',
+'Chevrolet Cruze',
+'Chevrolet Trailblazer',
+'Chevrolet Suburban',
+'Chevrolet Blazer',
+'Chevrolet Corvette',
+'Chevrolet Volt',
+'Chevrolet Aveo'
+];
+
+for(let i = 1; i <= 1200; i++){
+
+    const randomModel = models[Math.floor(Math.random()*models.length)];
+
+    const descriptions = [
+        'Yuqori xavfsizlik tizimi bilan jihozlangan.',
+        'Tejamkor motor va kuchli yurish tizimiga ega.',
+        'Oilaviy foydalanish uchun juda qulay.',
+        'Premium salon va zamonaviy multimedia mavjud.',
+        'Sport dizayn va kuchli tezlanish imkoniyati bor.',
+        'Shahar va uzoq safarlar uchun ideal variant.',
+        'Keng salon va katta bagaj bilan mashhur.',
+        'AI tizimi tomonidan eng tavsiya etilgan modellardan biri.',
+        'GM kompaniyasining eng ishonchli avtomobillaridan biri.',
+        'Kam yoqilg‘i sarfi va mustahkam kuzovga ega.'
+    ];
+
+    const randomDescription = descriptions[Math.floor(Math.random()*descriptions.length)];
+
+    gmCars.push({
+        id:i,
+        name: randomModel + ' #' + i,
+        year: 2010 + Math.floor(Math.random()*16),
+        price: 10000 + Math.floor(Math.random()*70000),
+        speed: 160 + Math.floor(Math.random()*120),
+        fuel: 5 + Math.floor(Math.random()*10),
+        rating: (8 + Math.random()*2).toFixed(1),
+        color:['Black','White','Blue','Silver','Red'][Math.floor(Math.random()*5)],
+        transmission:['Automatic','Manual'][Math.floor(Math.random()*2)],
+        engine:['1.5','2.0 Turbo','3.6 V6','5.3 V8'][Math.floor(Math.random()*4)],
+        description: randomDescription
+    });
+}
+
+console.log(gmCars);
+const cardsContainer = document.querySelector('.cards');
+
+cardsContainer.innerHTML = '';
+
+gmCars.forEach(car => {
+
+    cardsContainer.innerHTML += `
+<div class="card">
+    <img src="https://picsum.photos/400/250?random=${car.id}">
+    <div class="card-content">
+        <h3>${car.name}</h3>
+        <p>${car.description}</p>
+
+        <div class="info">
+            <span>Yili: ${car.year}</span>
+            <span>⭐ ${car.rating}</span>
+        </div>
+
+        <div style="margin-top:15px;line-height:1.8;color:#cbd5e1;">
+            <p><b>Motor:</b> ${car.engine}</p>
+            <p><b>Rangi:</b> ${car.color}</p>
+            <p><b>Uzatma:</b> ${car.transmission}</p
+            <p><b>Tezlik:</b> ${car.speed} km/h</p>
+            <p><b>Yoqilg‘i:</b> ${car.fuel}L</p>
+            <p><b>Narxi:</b> $${car.price}</p>
+        </div>>
+    </div>
+</div>
+`;
+
+});
+</script>
+
+</body>
+</html>
+```
+
+
+`<script>` ichida quyidagi katta baza kodini qo‘shing:
+
+```javascript
+const gmCars = [];
+
+const models = [
+'Chevrolet Cobalt',
+'Chevrolet Malibu',
+'Chevrolet Tracker',
+'Chevrolet Tahoe',
+'Chevrolet Equinox',
+'Chevrolet Traverse',
+'Chevrolet Camaro',
+'Chevrolet Spark',
+'Chevrolet Onix',
+'Chevrolet Captiva',
+'Chevrolet Nexia',
+'Chevrolet Damas',
+'Chevrolet Orlando',
+'Chevrolet Cruze',
+'Chevrolet Trailblazer',
+'Chevrolet Suburban',
+'Chevrolet Blazer',
+'Chevrolet Corvette',
+'Chevrolet Volt',
+'Chevrolet Aveo'
+];
+
+for(let i = 1; i <= 1200; i++){
+
+    const randomModel = models[Math.floor(Math.random()*models.length)];
+
+    const descriptions = [
+        'Yuqori xavfsizlik tizimi bilan jihozlangan.',
+        'Tejamkor motor va kuchli yurish tizimiga ega.',
+        'Oilaviy foydalanish uchun juda qulay.',
+        'Premium salon va zamonaviy multimedia mavjud.',
+        'Sport dizayn va kuchli tezlanish imkoniyati bor.',
+        'Shahar va uzoq safarlar uchun ideal variant.',
+        'Keng salon va katta bagaj bilan mashhur.',
+        'AI tizimi tomonidan eng tavsiya etilgan modellardan biri.',
+        'GM kompaniyasining eng ishonchli avtomobillaridan biri.',
+        'Kam yoqilg‘i sarfi va mustahkam kuzovga ega.'
+    ];
+
+    const randomDescription = descriptions[Math.floor(Math.random()*descriptions.length)];
+
+    gmCars.push({
+        id:i,
+        name: randomModel + ' #' + i,
+        year: 2010 + Math.floor(Math.random()*16),
+        price: 10000 + Math.floor(Math.random()*70000),
+        speed: 160 + Math.floor(Math.random()*120),
+        fuel: 5 + Math.floor(Math.random()*10),
+        rating: (8 + Math.random()*2).toFixed(1),
+        color:['Black','White','Blue','Silver','Red'][Math.floor(Math.random()*5)],
+        transmission:['Automatic','Manual'][Math.floor(Math.random()*2)],
+        engine:['1.5','2.0 Turbo','3.6 V6','5.3 V8'][Math.floor(Math.random()*4)],
+        description: randomDescription
+    });
+}
+
+console.log(gmCars);
+```
+
+Keyin mashinalarni ekranga chiqarish uchun:
+
+```javascript
+const cardsContainer = document.querySelector('.cards');
+
+cardsContainer.innerHTML = '';
+
+gmCars.forEach(car => {
+
+    cardsContainer.innerHTML += `
+<div class="card">
+    <img src="https://picsum.photos/400/250?random=${car.id}">
+    <div class="card-content">
+        <h3>${car.name}</h3>
+        <p>${car.description}</p>
+
+        <div class="info">
+            <span>Yili: ${car.year}</span>
+            <span>⭐ ${car.rating}</span>
+        </div>
+
+        <div style="margin-top:15px;line-height:1.8;color:#cbd5e1;">
+            <p><b>Motor:</b> ${car.engine}</p>
+            <p><b>Rangi:</b> ${car.color}</p>
+            <p><b>Uzatma:</b> ${car.transmission}</p>
+            <p><b>Tezlik:</b> ${car.speed} km/h</p>
+            <p><b>Yoqilg‘i:</b> ${car.fuel}L</p>
+            <p><b>Narxi:</b> $${car.price}</p>
+        </div>
+    </div>
+</div>
+`;
+
+});
+```
+
+Natijada loyiha avtomatik tarzda 1200 ta GM mashina chiqaradi.
+const gmCars = [];
+
+
+
+
